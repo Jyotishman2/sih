@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>eOffice Prototype — Functional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">eOffice</div>
+        <div class="sub">Prototype</div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-page="dashboard">Dashboard</button>
+        <button class="nav-item" data-page="goals">Goals & KPIs</button>
+        <button class="nav-item" data-page="tracking">Tracking</button>
+        <button class="nav-item" data-page="analytics">Analytics</button>
+        <button class="nav-item" data-page="users">Users</button>
+        <button class="nav-item" data-page="notifications">Notifications</button>
+        <button class="nav-item" data-page="audit">Audit Logs</button>
+        <button class="nav-item" data-page="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <label>Role
+          <select id="roleSelect">
+            <option>Admin</option>
+            <option>Manager</option>
+            <option>Employee</option>
+          </select>
+        </label>
+        <div class="muted small">Local demo — data in localStorage</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <input id="globalSearch" placeholder="Search goals, users, activity..." />
+        <div class="top-actions">
+          <button id="btnExport" class="btn">Export JSON</button>
+          <button id="btnImport" class="btn ghost">Import JSON</button>
+          <button id="btnReset" class="btn ghost">Reset Demo</button>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <section id="page-dashboard" class="page active">
+        <div class="grid-3">
+          <div class="card kpi">
+            <h3>Overview</h3>
+            <div class="kpi-row">
+              <div>
+                <div class="kpi-value" id="k_totalGoals">0</div>
+                <div class="kpi-label">Total Goals</div>
+              </div>
+              <div>
+                <div class="kpi-value" id="k_avgProgress">0%</div>
+                <div class="kpi-label">Average Progress</div>
+              </div>
+              <div>
+                <div class="kpi-value" id="k_productivity">0</div>
+                <div class="kpi-label">Productivity Score</div>
+              </div>
+            </div>
+
+            <h4 style="margin-top:12px">Recent Activity</h4>
+            <ul id="recentActivity" class="recent-list"></ul>
+          </div>
+
+          <div class="card chart">
+            <h3>Progress Snapshot</h3>
+            <svg id="dashboardChart" viewBox="0 0 700 220"></svg>
+          </div>
+
+          <div class="card badges">
+            <h3>Badges & Leaderboard</h3>
+            <div id="badgesList" class="badges-list"></div>
+            <h4 style="margin-top:12px">Leaderboard</h4>
+            <ol id="leaderboard" class="leaderboard"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-goals" class="page">
+        <div class="toolbar">
+          <h2>Goals & KPIs</h2>
+          <div>
+            <button id="openNewGoal" class="btn primary">New Goal</button>
+            <button id="exportCSV" class="btn">Export Goals CSV</button>
+          </div>
+        </div>
+
+        <div class="panel-split">
+          <div class="left">
+            <div class="filters-row">
+              <select id="filterDept"><option value="all">All Departments</option><option>Admin</option><option>IT</option><option>Finance</option><option>HR</option></select>
+              <select id="sortGoals"><option value="recent">Sort: Recent</option><option value="progressDesc">Progress ▼</option><option value="progressAsc">Progress ▲</option></select>
+            </div>
+            <div id="goalsContainer" class="list"></div>
+          </div>
+
+          <div class="right">
+            <div class="card">
+              <h4>Create KPI</h4>
+              <label>KPI name<input id="kpiName" placeholder="e.g., Records Digitized" /></label>
+              <label>Target (numeric)<input id="kpiTarget" type="number" value="100" /></label>
+              <button id="btnAddKpi" class="btn">Add KPI</button>
+            </div>
+            <div class="card">
+              <h4>Linked KPIs</h4>
+              <ul id="kpiList" class="kpi-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-tracking" class="page">
+        <div class="toolbar">
+          <h2>Tracking</h2>
+          <div>
+            <button id="btnBulk" class="btn">Bulk +10%</button>
+            <button id="btnApprove" class="btn">Mock Approve</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Tracking Board</h4>
+          <div id="trackingBoard" class="tracking-board"></div>
+        </div>
+      </section>
+
+      <section id="page-analytics" class="page">
+        <div class="toolbar"><h2>Analytics</h2><div><button id="btnRefreshCharts" class="btn">Refresh</button></div></div>
+        <div class="card">
+          <div class="charts-grid">
+            <div class="chart-card"><h5>Top Goals</h5><svg id="chartBars" viewBox="0 0 600 200"></svg></div>
+            <div class="chart-card"><h5>Dept Averages</h5><svg id="chartDepts" viewBox="0 0 400 200"></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-users" class="page">
+        <div class="toolbar">
+          <h2>Users</h2>
+          <div><button id="openNewUser" class="btn">Add User</button></div>
+        </div>
+        <div class="card">
+          <ul id="userList" class="user-list"></ul>
+        </div>
+      </section>
+
+      <section id="page-notifications" class="page">
+        <div class="toolbar"><h2>Notifications</h2></div>
+        <div class="card">
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <input id="notifText" placeholder="Write a notification..." />
+            <button id="btnPushNotif" class="btn">Push</button>
+          </div>
+          <ul id="notifList" class="notif-list"></ul>
+        </div>
+      </section>
+
+      <section id="page-audit" class="page">
+        <div class="toolbar"><h2>Audit Logs</h2></div>
+        <div class="card">
+          <ul id="auditList" class="audit-list"></ul>
+          <button id="btnClearAudit" class="btn ghost">Clear Logs</button>
+        </div>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="toolbar"><h2>Settings</h2></div>
+        <div class="card">
+          <label>Theme<select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+          <label>Import JSON<input id="importFile" type="file" accept=".json" /></label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hide" role="dialog" aria-hidden="true">
+    <div class="modal-panel">
+      <button id="modalClose" class="close">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
